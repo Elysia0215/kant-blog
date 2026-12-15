@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 // import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "@/app/globals.css"; // . 지금 폴더 부터, @ 맨위 폴더 부터
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Kant Blog",
+  title: process.env.BLOG_NAME || "KANT Blog",
   description: "Next.js 블로그 실습",
 };
 
