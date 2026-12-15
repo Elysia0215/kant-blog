@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment } from "react/jsx-runtime";
+// import { Fragment } from "react/jsx-runtime";
 
 export default function ErrorPage() {
   return (

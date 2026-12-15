@@ -19,7 +19,7 @@ export default async function PostsPage() {
         {posts.map((post) => (
           <li key={post.id}>
             {/* ctrl + . 하고 임포트 !! 가져오기 */}
-            <Link href={`/posts/${post.id}`}> {post.title}</Link>
+            <Link href={`/posts/${post.id}`}>{post.title}</Link>
           </li>
         ))}
       </ul>
