@@ -3,7 +3,7 @@ import Link from "next/link";
 // import { useEffect } from "react";
 
 export default async function PostsPage() {
-  await new Promise((resolve) => setTimeout(resolve, 1000)); // 지연 추가
+  // await new Promise((resolve) => setTimeout(resolve, 1000)); // 지연 추가
 
   // 데이터 조회
   const posts = await getPosts(); // ctrl + . -> import

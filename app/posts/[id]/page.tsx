@@ -1,21 +1,29 @@
-/**
- *  /posts/2 => params id =2
- */
-
 import LikeButton from "@/components/LikeButton";
+import { getPost } from "@/lib/posts";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import DeletePostForm from "@/components/DeletePostForm";
 
 //포스트 하위는 post, posts는 상위에서 postspage 로 설정
 export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
   const { id } = await params; // URL의 id값
 
-  // 임시로 오류 발생 id=500
-  // if (id === "500") throw new Error("오류 테스트"); // 🦄 테스트 끝 → 주석, === = 타입까지 같은지 비교
+  const post = await getPost(Number(id)); //SHFIT + ENTER 하면 자동 임포트 됨.
 
+  if (!post) notFound();
   //DB에서 세부 데이터 Fetch 로직 실행
   return (
     <div>
-      <h1>게시글 번호: {id}</h1>
+      <h1>게시글 번호: {post.id}</h1>
+      <p>{post.title}</p>
+      <p>{post.content}</p>
       <LikeButton />
+      {/* 수정페이지로 이동 */}
+      <p>
+        <Link href={`/posts/${post.id}/edit`}>수정</Link>
+      </p>
+      {/* 삭제 컴포넌트 추가 */}
+      <DeletePostForm id={post.id} />
     </div>
   );
 }
